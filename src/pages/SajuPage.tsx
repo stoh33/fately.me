@@ -12,6 +12,10 @@ import type {
   ElementKeyKo, 
   FourPillars, 
   FiveElementsMeta, 
+  TojeongMeta,
+  StrengthAnalysisMeta,
+  DaewoonMeta,
+  TargetYearAnalysisMeta,
   ReportResponse 
 } from '../types/saju'
 import '../styles/saju-page.css'
@@ -66,10 +70,10 @@ function SajuInfo({ lang }: { lang: 'ko' | 'en' }) {
           </p>
         </div>
         <div className="info-card">
-          <h3>✨ Fately AI의 분석 방식</h3>
+          <h3>✨ Fately AI의 2027년 사주 &amp; 토정비결 분석</h3>
           <p>
-            Fately는 정통 명리학 알고리즘을 사용하여 당신의 사주 원국을 정확히 도출합니다. 
-            그 후, 최신 AI 기술이 오행의 강약, 십신의 조화, 그리고 현대적인 관점에서의 성격과 적성을 종합적으로 해석하여 리포트를 생성합니다.
+            Fately는 정통 명리학 알고리즘으로 사주 원국을 정확히 도출하고, 2027년 정미년(丁未年)의 태세수·월건수·일진수를 바탕으로 전통 토정비결 144괘를 계산합니다.
+            여기에 AI 해석을 결합해 2027년 신년운세, 월별 흐름, 성격과 적성을 종합 리포트로 제공합니다.
           </p>
         </div>
         <div className="info-card">
@@ -92,10 +96,9 @@ function SajuInfo({ lang }: { lang: 'ko' | 'en' }) {
         </p>
       </div>
       <div className="info-card">
-        <h3>✨ How Fately AI Works</h3>
+        <h3>✨ 2027 Saju &amp; Tojeongbigyeol by Fately AI</h3>
         <p>
-          Fately combines authentic Saju algorithms with advanced AI to deliver personalized reports. 
-          We calculate your Four Pillars precisely and use AI to interpret complex patterns into easy-to-understand modern language.
+          Fately combines authentic Saju algorithms and traditional 2027 Jeongmi-year Tojeongbigyeol (144-trigram fortune) calculations with advanced AI to deliver personalized yearly and monthly reports.
         </p>
       </div>
     </section>
@@ -128,6 +131,10 @@ export default function SajuPage() {
   const [isGlow, setIsGlow] = useState(false)
   const [estimatedMBTI, setEstimatedMBTI] = useState('')
   const [dayMasterStem, setDayMasterStem] = useState('')
+  const [tojeong, setTojeong] = useState<TojeongMeta | null>(null)
+  const [strengthAnalysis, setStrengthAnalysis] = useState<StrengthAnalysisMeta | null>(null)
+  const [daewoon, setDaewoon] = useState<DaewoonMeta | null>(null)
+  const [targetYearAnalysis, setTargetYearAnalysis] = useState<TargetYearAnalysisMeta | null>(null)
   const [isCharModalOpen, setIsCharModalOpen] = useState(false)
 
   // Split Date/Time States
@@ -136,7 +143,7 @@ export default function SajuPage() {
   const [birthDay, setBirthDay] = useState('05')
   const [birthHourBranch, setBirthHourBranch] = useState<string>('오') // Default mid-day
 
-  const years = useMemo(() => Array.from({ length: 121 }, (_, i) => String(2026 - i)), [])
+  const years = useMemo(() => Array.from({ length: 122 }, (_, i) => String(2027 - i)), [])
   const months = useMemo(() => Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0')), [])
   const days = useMemo(() => Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0')), [])
   const branches = useMemo(() => ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'], [])
@@ -208,6 +215,7 @@ export default function SajuPage() {
           hobby,
           mbtiSelfEI,
           mbtiSelfTF,
+          targetYear: 2027,
         }),
       })
 
@@ -241,6 +249,14 @@ export default function SajuPage() {
       if (data.meta?.dayMasterStem) {
         setDayMasterStem(data.meta.dayMasterStem)
       }
+      if (data.meta?.tojeong) {
+        setTojeong(data.meta.tojeong)
+      } else {
+        setTojeong(null)
+      }
+      setStrengthAnalysis(data.meta?.strengthAnalysis ?? null)
+      setDaewoon(data.meta?.daewoon ?? null)
+      setTargetYearAnalysis(data.meta?.targetYearAnalysis ?? null)
       
 
     } catch (submitError) {
@@ -341,11 +357,16 @@ export default function SajuPage() {
                 className="hero-branding-img"
               />
             </div>
-            <h1 className="saju-title">{lang === 'ko' ? '오선생님의 사주해석' : "Master Oh's Saju Analysis"}</h1>
+            <div className="hero-year-badge">
+              {lang === 'ko'
+                ? '🐑 2027년 정미년(丁未年) 신년사주 · 전통 토정비결'
+                : '🐑 2027 Jeongmi Year · Saju & Tojeongbigyeol'}
+            </div>
+            <h1 className="saju-title">{lang === 'ko' ? '오선생님의 2027년 사주 & 토정비결' : "Master Oh's 2027 Saju & Tojeongbigyeol"}</h1>
             <p className="saju-subtitle">
               {lang === 'ko' 
-                ? '명리학 기반으로 사주를 분석하고, 혈액형·별자리 성향을 종합하여 MBTI를 추정합니다.' 
-                : 'Precise Saju analysis based on traditional philosophy, with integrated Blood Type and Zodiac insights.'}
+                ? '명리학 기반으로 2027년 정미년 사주와 전통 토정비결 144괘를 분석하고, 혈액형·별자리 성향을 종합하여 MBTI를 추정합니다.' 
+                : 'Precise 2027 Jeongmi-year Saju & traditional Korean Tojeongbigyeol analysis with integrated Blood Type, Zodiac, and MBTI insights.'}
             </p>
             
             <div className="lang-toggle" role="group" aria-label="Language" style={{ marginTop: '24px' }}>
@@ -513,7 +534,7 @@ export default function SajuPage() {
                         type="text"
                         value={notes}
                         onChange={(event) => setNotes(event.target.value)}
-                        placeholder={lang === 'ko' ? "예: 2026년 이직운" : "e.g. Career in 2026"}
+                        placeholder={lang === 'ko' ? "예: 2027년 이직운, 토정비결 재물운" : "e.g. Career & fortune in 2027"}
                       />
                     </label>
 
@@ -545,7 +566,7 @@ export default function SajuPage() {
                 onClick={() => setIsGlow(!isGlow)}
                 title={lang === 'ko' ? '클릭하여 오라 효과 토글' : 'Click to toggle aura effect'}
               >
-                <h2>{lang === 'ko' ? '사주 분석 리포트' : 'Analysis Report'}</h2>
+                <h2>{lang === 'ko' ? '2027년 사주 & 토정비결 분석 리포트' : '2027 Saju & Tojeongbigyeol Report'}</h2>
             
                 {reportMarkdown && (
                   <div 
@@ -573,6 +594,46 @@ export default function SajuPage() {
                 {reportMarkdown && <AdSense client="ca-pub-8118093904469504" slot="1122334455" />}
 
                 <div className="report-content">
+                  {tojeong ? (
+                    <div className="tojeong-summary-card" aria-label={lang === 'ko' ? '2027년 전통 토정비결 괘 요약' : '2027 Tojeongbigyeol Trigram Summary'}>
+                      <div className="tojeong-card-header">
+                        <span className="tojeong-year-tag">
+                          {lang === 'ko'
+                            ? `📜 ${tojeong.targetYear}년 ${tojeong.yearGanjiKo}(${tojeong.yearGanjiHanja}) 전통 토정비결`
+                            : `📜 ${tojeong.targetYear} Traditional Tojeongbigyeol (${tojeong.yearGanjiHanja})`}
+                        </span>
+                        <span className="tojeong-code-badge">
+                          {lang === 'ko' ? `${tojeong.code}괘` : `Trigram ${tojeong.code}`}
+                        </span>
+                      </div>
+                      <div className="tojeong-trigram-row">
+                        <div className="tojeong-trigram-chip">
+                          <span>{lang === 'ko' ? '상괘' : 'Upper'}</span>
+                          <strong>{tojeong.upper}</strong>
+                        </div>
+                        <div className="tojeong-trigram-chip">
+                          <span>{lang === 'ko' ? '중괘' : 'Middle'}</span>
+                          <strong>{tojeong.middle}</strong>
+                        </div>
+                        <div className="tojeong-trigram-chip">
+                          <span>{lang === 'ko' ? '하괘' : 'Lower'}</span>
+                          <strong>{tojeong.lower}</strong>
+                        </div>
+                        <div className="tojeong-meta-info">
+                          <strong>{lang === 'ko' ? tojeong.upperTrigramKo : tojeong.upperTrigramEn}</strong>
+                          <span>
+                            {lang === 'ko'
+                              ? `세는 나이 ${tojeong.koreanAge}세 · 음력 ${tojeong.lunarBirthDate}`
+                              : `Korean Age ${tojeong.koreanAge} · Lunar ${tojeong.lunarBirthDate}`}
+                          </span>
+                        </div>
+                      </div>
+                      <p className="tojeong-summary-text">
+                        {lang === 'ko' ? tojeong.summaryKo : tojeong.summaryEn}
+                      </p>
+                    </div>
+                  ) : null}
+
                   {fourPillars ? <SajuWongukTable fourPillars={fourPillars} lang={lang} /> : null}
 
               {fiveElements ? (
@@ -604,6 +665,122 @@ export default function SajuPage() {
                       </div>
                     );
                   })}
+                </div>
+              ) : null}
+
+              {strengthAnalysis || daewoon || targetYearAnalysis ? (
+                <div className="myeongri-deep-panel" aria-label={lang === 'ko' ? '명리 심화 분석 요약' : 'In-Depth Saju Summary'}>
+                  <h3 className="deep-panel-title">
+                    {lang === 'ko' ? '2. 명리 심화 분석 (신강/신약 · 10년 대운 · 2027 정미년 작용)' : '2. In-Depth Analysis (Strength · Daewoon · 2027 Interactions)'}
+                  </h3>
+
+                  {strengthAnalysis ? (
+                    <div className="deep-subcard">
+                      <div className="deep-subcard-header">
+                        <strong>{lang === 'ko' ? '⚖️ 신강/신약 & 용신' : '⚖️ Chart Strength & Balancing Element'}</strong>
+                        <span className="strength-pill">
+                          {lang === 'ko'
+                            ? `${strengthAnalysis.level} (${strengthAnalysis.supportRatio}%)`
+                            : `${strengthAnalysis.levelEn} (${strengthAnalysis.supportRatio}%)`}
+                        </span>
+                      </div>
+                      <div className="deep-badges-row">
+                        <span className={`trait-badge ${strengthAnalysis.deukRyeong ? 'on' : ''}`}>
+                          {lang === 'ko' ? `득령(월지) ${strengthAnalysis.deukRyeong ? '✓' : '·'}` : `Deukryeong ${strengthAnalysis.deukRyeong ? '✓' : '·'}`}
+                        </span>
+                        <span className={`trait-badge ${strengthAnalysis.deukJi ? 'on' : ''}`}>
+                          {lang === 'ko' ? `득지(일지) ${strengthAnalysis.deukJi ? '✓' : '·'}` : `Deukji ${strengthAnalysis.deukJi ? '✓' : '·'}`}
+                        </span>
+                        <span className={`trait-badge ${strengthAnalysis.deukSe ? 'on' : ''}`}>
+                          {lang === 'ko' ? `득세(세력) ${strengthAnalysis.deukSe ? '✓' : '·'}` : `Deukse ${strengthAnalysis.deukSe ? '✓' : '·'}`}
+                        </span>
+                        <span className="element-role-badge yongsin">
+                          {lang === 'ko' ? `용신: ${strengthAnalysis.yongsin}` : `Yongsin: ${strengthAnalysis.yongsin}`}
+                        </span>
+                        <span className="element-role-badge huisin">
+                          {lang === 'ko' ? `희신: ${strengthAnalysis.huisin}` : `Huisin: ${strengthAnalysis.huisin}`}
+                        </span>
+                        <span className="element-role-badge gisin">
+                          {lang === 'ko' ? `기신: ${strengthAnalysis.gisin}` : `Gisin: ${strengthAnalysis.gisin}`}
+                        </span>
+                      </div>
+                      <p className="deep-note-text">
+                        {lang === 'ko' ? strengthAnalysis.johuNoteKo : strengthAnalysis.johuNoteEn}
+                      </p>
+                    </div>
+                  ) : null}
+
+                  {daewoon && daewoon.items.length > 0 ? (
+                    <div className="deep-subcard">
+                      <div className="deep-subcard-header">
+                        <strong>
+                          {lang === 'ko'
+                            ? `🌊 10년 대운 흐름 (${daewoon.direction})`
+                            : `🌊 10-Year Daewoon Cycle (${daewoon.directionEn})`}
+                        </strong>
+                        {daewoon.current ? (
+                          <span className="current-daewoon-tag">
+                            {lang === 'ko'
+                              ? `현재 대운: ${daewoon.current.ganjiHangul}(${daewoon.current.ganjiHanja}) · ${daewoon.current.startAge}~${daewoon.current.endAge}세`
+                              : `Current: ${daewoon.current.ganjiHangul} (${daewoon.current.ganjiHanja}) · Ages ${daewoon.current.startAge}–${daewoon.current.endAge}`}
+                          </span>
+                        ) : null}
+                      </div>
+                      <div className="daewoon-strip">
+                        {daewoon.items.slice(0, 8).map((item) => (
+                          <div key={item.index} className={`daewoon-chip ${item.isCurrent ? 'active' : ''}`}>
+                            <span className="dw-age">{item.startAge}세</span>
+                            <strong className="dw-ganji">{item.ganjiHanja}</strong>
+                            <span className="dw-hangul">{item.ganjiHangul}</span>
+                            <span className="dw-shishen">{item.stemShiShen}·{item.branchShiShen}</span>
+                            {item.isCurrent ? <span className="dw-now">{lang === 'ko' ? '현재' : 'Now'}</span> : null}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {targetYearAnalysis ? (
+                    <div className="deep-subcard">
+                      <div className="deep-subcard-header">
+                        <strong>
+                          {lang === 'ko'
+                            ? `🔥 ${targetYearAnalysis.year}년 정미년(丁未) 세운 작용`
+                            : `🔥 ${targetYearAnalysis.year} Jeongmi (丁未) Interactions`}
+                        </strong>
+                        <span className="year-shishen-tag">
+                          {lang === 'ko'
+                            ? `천간 ${targetYearAnalysis.stemShiShen} · 지지 ${targetYearAnalysis.branchShiShen}`
+                            : `Stem ${targetYearAnalysis.stemShiShen} · Branch ${targetYearAnalysis.branchShiShen}`}
+                        </span>
+                      </div>
+                      {targetYearAnalysis.interactions.length > 0 ? (
+                        <ul className="interaction-list">
+                          {targetYearAnalysis.interactions.map((it, idx) => {
+                            const isHarmony = it.type.includes('합')
+                            return (
+                              <li key={`${it.pillarLabel}-${it.name}-${idx}`} className={`interaction-item ${isHarmony ? 'harmony' : 'clash'}`}>
+                                <div className="interaction-head">
+                                  <span className={`interaction-type-pill ${isHarmony ? 'harmony' : 'clash'}`}>
+                                    {it.scope} · {it.type}
+                                  </span>
+                                  <strong>{it.name}</strong>
+                                  <span className="interaction-pair">{it.pair}</span>
+                                </div>
+                                <p>{lang === 'ko' ? it.meaningKo : it.meaningEn}</p>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      ) : (
+                        <p className="deep-note-text">
+                          {lang === 'ko'
+                            ? '원국 및 현재 대운과의 급격한 충·형 없이 정미년 세운의 기운이 안정적으로 작용합니다.'
+                            : 'No sharp clashes against your natal chart or current Daewoon; 2027 energy flows steadily.'}
+                        </p>
+                      )}
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
 

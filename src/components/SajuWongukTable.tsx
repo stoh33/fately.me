@@ -49,6 +49,11 @@ export default function SajuWongukTable({ fourPillars, lang }: SajuWongukTablePr
               return (
                 <td key={i} className={`bg-${getElementClass(p.value.stemElement)}`}>
                   <div className="saju-wonguk-cell">
+                    {p.value.stemShiShen ? (
+                      <span className={`saju-shishen-badge ${p.value.stemShiShen === '일간' ? 'is-day-master' : ''}`}>
+                        {p.value.stemShiShen}
+                      </span>
+                    ) : null}
                     <span className="saju-hanja">{p.value.stemHanja}</span>
                     <span className="saju-hangul">{p.value.stem}</span>
                   </div>
@@ -62,6 +67,9 @@ export default function SajuWongukTable({ fourPillars, lang }: SajuWongukTablePr
               return (
                 <td key={i} className={`bg-${getElementClass(p.value.branchElement)}`}>
                   <div className="saju-wonguk-cell">
+                    {p.value.branchShiShen ? (
+                      <span className="saju-shishen-badge">{p.value.branchShiShen}</span>
+                    ) : null}
                     <span className="saju-hanja">{p.value.branchHanja}</span>
                     <span className="saju-hangul">{p.value.branch}</span>
                   </div>

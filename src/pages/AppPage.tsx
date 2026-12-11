@@ -10,7 +10,7 @@ import '../styles/saju-page.css'
 const heroPhotoUrl =
   'https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?auto=format&fit=crop&fm=jpg&q=80&w=1600'
 
-const years = Array.from({ length: 127 }, (_, idx) => 1900 + idx)
+const years = Array.from({ length: 128 }, (_, idx) => 1900 + idx)
 const months = Array.from({ length: 12 }, (_, idx) => idx + 1)
 const days = Array.from({ length: 31 }, (_, idx) => idx + 1)
 const DEFAULT_BIRTH_YEAR = years.includes(1980) ? '1980' : String(years[years.length - 1])

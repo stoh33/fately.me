@@ -35,6 +35,17 @@ Fately is a professional Saju (Korean Four Pillars) analysis application that pr
 - **Image Capture**: Integrated `html2canvas` in `SajuPage.tsx` to capture the `report-panel` with a custom background and high-resolution scaling.
 
 ## Change History
+- **2026-12-11**:
+  - **2027년 정미년(丁未年) 사주 & 전통 토정비결 144괘 업그레이드**:
+    - `functions/lib/saju-calculator.ts`: 2027년 기본 운세 연도(`DEFAULT_FORTUNE_YEAR = 2027`), 60갑자 연도 정보(`getSexagenaryYearInfo`), 전통 토정비결 144괘 계산(`computeTojeongFromLunar` — 태세수/월건수/일진수 기반 상괘·중괘·하괘 산출) 구현.
+    - `functions/api/saju-report.ts` 및 `functions/api/saju.ts`: 2026년 기준 프롬프트·목업을 모두 **2027년 정미년 사주 총운 + 전통 토정비결 상세 풀이 + 2027년 1~12월 월별 운세**로 전면 개편하고, 응답 `meta.tojeong` 및 실제 `estimatedMBTI` 연동.
+    - `src/pages/SajuPage.tsx` 및 `src/styles/saju-page.css`: 2027년 정미년 히어로 배지·타이틀, 생년 선택 2027년 확장, 결과 패널 내 **2027년 전통 토정비결 괘 요약 카드(`tojeong-summary-card`)** 추가.
+    - `index.html`, `src/data/wikiData.ts`, `public/sitemap.xml`, `src/components/Footer.tsx`: 2027년 정미년 사주·토정비결 SEO 메타데이터 및 사주 백과 아티클(`/wiki/16`) 추가.
+  - **명리학 심화 분석 엔진 & 프롬프트 고도화**:
+    - `functions/lib/saju-calculator.ts`: 원국 기둥별 십성(십신) 배치표, 신강/신약(득령·득지·득세) 및 억부용신·희신·기신·조후 분석, 성별 순행/역행 10년 대운표 및 현재 대운, 2027년 정미년(丁未) 세운 십성 및 원국·대운 합/충/형/해 상호작용 자동 계산 구현.
+    - `functions/api/saju-report.ts`, `functions/api/saju.ts`: 심화 계산 데이터를 AI 프롬프트 근거로 주입, 일반/추론 모델 호환 토큰 설정(`max_tokens`/`max_completion_tokens`) 적용.
+    - `src/components/SajuWongukTable.tsx`, `src/pages/SajuPage.tsx`: 사주원국 표 내 십성 배지 및 신강/신약·10년 대운·2027 정미년 세운 작용 대시보드 패널 추가.
+
 - **2026-03-16**:
   - Updated domain from `fately.ai` to `fately.me` across `index.html`, `sitemap.xml`, and `robots.txt`.
   - Implemented "Save as Image" feature in `SajuPage.tsx`.
