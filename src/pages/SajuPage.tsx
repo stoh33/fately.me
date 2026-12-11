@@ -362,7 +362,7 @@ export default function SajuPage() {
                 ? '🐑 2027년 정미년(丁未年) 신년사주 · 전통 토정비결'
                 : '🐑 2027 Jeongmi Year · Saju & Tojeongbigyeol'}
             </div>
-            <h1 className="saju-title">{lang === 'ko' ? '오선생님의 2027년 사주 & 토정비결' : "Master Oh's 2027 Saju & Tojeongbigyeol"}</h1>
+            <h1 className="saju-title">{lang === 'ko' ? '오선생님의 사주&MBTI' : "Master Oh's Saju & MBTI"}</h1>
             <p className="saju-subtitle">
               {lang === 'ko' 
                 ? '명리학 기반으로 2027년 정미년 사주와 전통 토정비결 144괘를 분석하고, 혈액형·별자리 성향을 종합하여 MBTI를 추정합니다.' 
